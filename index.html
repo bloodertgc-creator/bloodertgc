@@ -92,9 +92,9 @@
   <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-[#0A0E17]/85 border-b border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
 
-      <!-- Solo logo circular -->
-      <a href="#inicio" class="flex items-center group shrink-0" aria-label="Inicio BlooDerTGC">
-        <div class="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full p-0.5 bg-gradient-to-tr from-neonCyan via-neonGold to-neonRed shadow-neon-cyan group-hover:shadow-neon-red transition-all duration-300">
+      <!-- Logo pequeño + nombre al lado -->
+      <a href="#inicio" class="flex items-center gap-3 group shrink-0" aria-label="Inicio BlooDerTGC">
+        <div class="relative w-11 h-11 sm:w-12 sm:h-12 rounded-full p-0.5 bg-gradient-to-tr from-neonCyan via-neonGold to-neonRed shadow-neon-cyan group-hover:shadow-neon-red transition-all duration-300">
           <div class="w-full h-full rounded-full bg-[#0A0E17] overflow-hidden">
             <img
               src="logo.jpeg"
@@ -103,6 +103,14 @@
               class="w-full h-full object-cover object-center"
             />
           </div>
+        </div>
+        <div class="flex flex-col leading-none">
+          <span class="text-lg sm:text-xl font-black tracking-wider bg-gradient-to-r from-neonRed via-orange-400 to-neonGold bg-clip-text text-transparent drop-shadow-[0_0_8px_rgba(255,42,68,0.45)]">
+            BLOODER
+          </span>
+          <span class="text-[10px] sm:text-xs font-extrabold tracking-[0.28em] text-neonCyan mt-0.5">
+            TGC
+          </span>
         </div>
       </a>
 
@@ -341,13 +349,17 @@
         <div class="space-y-3">
           <div class="flex items-center gap-3">
             <img src="logo.jpeg" alt="BlooDerTGC" onerror="this.onerror=null;this.src='logo.jpg';" class="w-11 h-11 rounded-full object-cover object-center border border-neonCyan/40" />
-            <a href="https://www.tiktok.com/@BlooDerTGC" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-semibold text-neonCyan hover:text-white transition-colors">
-              @BlooDerTGC en TikTok
-            </a>
+            <div class="flex flex-col leading-none">
+              <span class="text-lg font-black tracking-wider bg-gradient-to-r from-neonRed to-neonGold bg-clip-text text-transparent">BLOODER</span>
+              <span class="text-[10px] font-extrabold tracking-[0.25em] text-neonCyan mt-0.5">TGC</span>
+            </div>
           </div>
           <p class="text-sm text-gray-400 leading-relaxed max-w-xs">
             Tu tienda especializada en Pokémon TCG. Producto sellado, sobres para directos en TikTok y accesorios de protección.
           </p>
+          <a href="https://www.tiktok.com/@BlooDerTGC" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-semibold text-neonCyan hover:text-white transition-colors">
+            @BlooDerTGC en TikTok
+          </a>
         </div>
 
         <div class="space-y-3">
