@@ -94,19 +94,17 @@
   <!-- ========================================================= -->
   <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-[#0A0E17]/85 border-b border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
-      
-      <!-- Logo BlooDerTGC (SVG Circular estilo neón inspirado en el logo) -->
+
+      <!-- Logo BlooDerTGC -->
       <a href="#inicio" class="flex items-center gap-3 group shrink-0">
         <div class="relative w-11 h-11 sm:w-12 sm:h-12 rounded-full p-0.5 bg-gradient-to-tr from-neonCyan via-neonGold to-neonRed shadow-neon-cyan group-hover:shadow-neon-red transition-all duration-300">
           <div class="w-full h-full rounded-full bg-[#0A0E17] flex items-center justify-center overflow-hidden">
-            <!-- Icono SVG estilizado Pokéball + Llama Charizard -->
-            <svg viewBox="0 0 64 64" class="w-9 h-9" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo BlooDerTGC">
-              <circle cx="32" cy="32" r="28" stroke="#00E5FF" stroke-width="2.5"/>
-              <path d="M8 32H56" stroke="#FF2A44" stroke-width="2.5"/>
-              <path d="M32 10C37 18 44 21 44 30C44 36.6 38.6 42 32 42C25.4 42 20 36.6 20 30C20 24 24 20 27 17C26 22 29 24 31 24C29 19 30 14 32 10Z" fill="#FF2A44" stroke="#F5C451" stroke-width="1.5"/>
-              <circle cx="32" cy="32" r="6" fill="#0A0E17" stroke="#00E5FF" stroke-width="2.5"/>
-              <circle cx="32" cy="32" r="2.2" fill="#F5C451"/>
-            </svg>
+            <img
+              src="logo.jpeg"
+              alt="Logo BlooDerTGC"
+              onerror="this.onerror=null;this.src='logo.jpg';"
+              class="w-full h-full object-cover"
+            />
           </div>
         </div>
         <div class="flex flex-col leading-none">
@@ -175,7 +173,7 @@
   <main class="flex-1">
     <section id="inicio" class="relative overflow-hidden py-14 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8">
       <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-        
+
         <!-- Texto Principal -->
         <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
           <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-neonGold/40 text-neonGold text-xs font-bold tracking-wide uppercase">
@@ -227,36 +225,22 @@
         <!-- Visual Circular Emblema Hero -->
         <div class="lg:col-span-5 flex justify-center">
           <div class="relative w-64 h-64 sm:w-80 sm:h-80 lg:w-96 lg:h-96 flex items-center justify-center">
-            <!-- Anillos neón giratorios/sutiles -->
             <div class="absolute inset-0 rounded-full border-2 border-neonCyan/40 shadow-neon-cyan"></div>
             <div class="absolute inset-3 rounded-full border-2 border-neonRed/50 shadow-neon-red"></div>
             <div class="relative w-[84%] h-[84%] rounded-full bg-[#0D1321] border border-white/10 flex flex-col items-center justify-center p-6 text-center overflow-hidden">
               <div class="absolute -top-12 -right-12 w-32 h-32 bg-neonRed/25 rounded-full blur-2xl"></div>
               <div class="absolute -bottom-12 -left-12 w-32 h-32 bg-neonCyan/25 rounded-full blur-2xl"></div>
-              
-              <!-- Emblema SVG Protagonista -->
-              <svg viewBox="0 0 120 120" class="w-28 h-28 sm:w-36 sm:h-36 mb-2 drop-shadow-[0_0_16px_rgba(255,42,68,0.5)]" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="60" cy="60" r="52" fill="#0A0E17" stroke="url(#gradRing)" stroke-width="4"/>
-                <path d="M12 60H108" stroke="#00E5FF" stroke-width="3" stroke-opacity="0.7"/>
-                <path d="M60 18C68 33 82 40 82 57C82 70 72 80 60 80C48 80 38 70 38 57C38 46 46 39 51 34C49 43 54 47 58 47C54 37 56 26 60 18Z" fill="url(#gradFlame)" stroke="#F5C451" stroke-width="2.2"/>
-                <circle cx="60" cy="60" r="12" fill="#0A0E17" stroke="#00E5FF" stroke-width="3.5"/>
-                <circle cx="60" cy="60" r="4.5" fill="#F5C451"/>
-                <defs>
-                  <linearGradient id="gradRing" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
-                    <stop stop-color="#00E5FF"/>
-                    <stop offset="0.5" stop-color="#F5C451"/>
-                    <stop offset="1" stop-color="#FF2A44"/>
-                  </linearGradient>
-                  <linearGradient id="gradFlame" x1="38" y1="18" x2="82" y2="80" gradientUnits="userSpaceOnUse">
-                    <stop stop-color="#FF2A44"/>
-                    <stop offset="1" stop-color="#F5C451"/>
-                  </linearGradient>
-                </defs>
-              </svg>
-              <span class="text-2xl sm:text-3xl font-black tracking-wider bg-gradient-to-r from-neonRed via-orange-400 to-neonGold bg-clip-text text-transparent">
+
+              <img
+                src="logo.jpeg"
+                alt="Emblema BlooDerTGC"
+                onerror="this.onerror=null;this.src='logo.jpg';"
+                class="relative z-10 w-28 h-28 sm:w-36 sm:h-36 rounded-full object-cover border-2 border-neonGold/60 shadow-[0_0_20px_rgba(255,42,68,0.45)] mb-3"
+              />
+              <span class="relative z-10 text-2xl sm:text-3xl font-black tracking-wider bg-gradient-to-r from-neonRed via-orange-400 to-neonGold bg-clip-text text-transparent">
                 BLOODER
               </span>
-              <span class="mt-1 px-4 py-0.5 rounded-full bg-neonGold/15 border border-neonGold/50 text-neonGold text-xs font-extrabold tracking-[0.3em]">
+              <span class="relative z-10 mt-1 px-4 py-0.5 rounded-full bg-neonGold/15 border border-neonGold/50 text-neonGold text-xs font-extrabold tracking-[0.3em]">
                 TGC
               </span>
             </div>
@@ -269,7 +253,7 @@
     <!-- 3. FILTROS INTERACTIVOS Y 4. CATÁLOGO DE PRODUCTOS        -->
     <!-- ========================================================= -->
     <section id="catalogo" class="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-      
+
       <!-- Encabezado de Sección -->
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
         <div>
@@ -287,28 +271,22 @@
 
       <!-- Barra de Filtros -->
       <div class="bg-cardDark/80 backdrop-blur border border-white/10 rounded-2xl p-4 sm:p-5 mb-8 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        
+
         <!-- Filtro Idioma -->
         <div class="space-y-2">
           <span class="text-xs font-bold uppercase tracking-wider text-gray-400 block">Idioma</span>
-          <div id="lang-filters" class="flex flex-wrap gap-2">
-            <!-- Botones generados por JS -->
-          </div>
+          <div id="lang-filters" class="flex flex-wrap gap-2"></div>
         </div>
 
         <!-- Filtro Categoría -->
         <div class="space-y-2">
           <span class="text-xs font-bold uppercase tracking-wider text-gray-400 block">Categoría</span>
-          <div id="cat-filters" class="flex flex-wrap gap-2">
-            <!-- Botones generados por JS -->
-          </div>
+          <div id="cat-filters" class="flex flex-wrap gap-2"></div>
         </div>
       </div>
 
       <!-- Grid de Productos -->
-      <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- Tarjetas generadas dinámicamente por JS -->
-      </div>
+      <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
     </section>
 
     <!-- ========================================================= -->
@@ -317,17 +295,17 @@
     <section id="tiktok" class="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
       <div class="glow-border rounded-3xl bg-gradient-to-br from-[#111827] via-[#0F172A] to-[#1A1025] p-6 sm:p-10 lg:p-12 overflow-hidden relative">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
-          
+
           <div class="lg:col-span-7 space-y-5">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neonRed/15 border border-neonRed/40 text-neonRed text-xs font-bold uppercase tracking-wider">
               <span class="w-2 h-2 rounded-full bg-neonRed animate-ping"></span>
               En Vivo · @BlooDerTGC
             </div>
-            
+
             <h2 class="text-2xl sm:text-4xl font-black text-white leading-tight">
               Únete a los directos de <span class="text-neonCyan">TikTok</span>
             </h2>
-            
+
             <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
               Vive la emoción del <strong class="text-white">rip &amp; ship</strong> en directo con total transparencia. En nuestros directos combinamos lo mejor de ambos mundos para que disfrutes sin gastar de más:
             </p>
@@ -394,10 +372,11 @@
   <footer class="mt-auto border-t border-white/10 bg-[#070A11]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        
+
         <!-- Columna 1: Marca -->
         <div class="space-y-3">
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-2.5">
+            <img src="logo.jpeg" alt="BlooDerTGC" onerror="this.onerror=null;this.src='logo.jpg';" class="w-8 h-8 rounded-full object-cover border border-neonCyan/40" />
             <span class="text-xl font-black tracking-wider bg-gradient-to-r from-neonRed to-neonGold bg-clip-text text-transparent">BLOODER</span>
             <span class="text-xs font-extrabold tracking-[0.25em] text-neonCyan">TGC</span>
           </div>
@@ -443,7 +422,6 @@
   <div id="cart-backdrop" onclick="cerrarCarrito()" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300"></div>
 
   <aside id="cart-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-[#0D1321] border-l border-white/10 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
-    <!-- Cabecera Carrito -->
     <div class="px-6 py-5 border-b border-white/10 flex items-center justify-between">
       <div class="flex items-center gap-2.5">
         <svg class="w-5 h-5 text-neonCyan" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -459,12 +437,8 @@
       </button>
     </div>
 
-    <!-- Lista de Productos en el Carrito -->
-    <div id="cart-items" class="flex-1 overflow-y-auto px-6 py-5 space-y-4">
-      <!-- Renderizado por JS -->
-    </div>
+    <div id="cart-items" class="flex-1 overflow-y-auto px-6 py-5 space-y-4"></div>
 
-    <!-- Pie del Carrito -->
     <div class="px-6 py-5 border-t border-white/10 bg-[#0A0E17] space-y-4">
       <div class="flex items-center justify-between text-sm text-gray-400">
         <span>Envío certificado (España)</span>
@@ -487,14 +461,10 @@
     </div>
   </aside>
 
-  <!-- Contenedor de Notificaciones Toast (sustituye a alert) -->
+  <!-- Notificaciones Toast -->
   <div id="toast-container" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] flex flex-col gap-2 pointer-events-none px-4 w-full max-w-sm"></div>
 
-  <!-- ========================================================= -->
-  <!-- JAVASCRIPT: DATOS, FILTROS, RENDER Y CARRITO              -->
-  <!-- ========================================================= -->
   <script>
-    // Catálogo realista de productos BlooDerTGC
     const productos = [
       {
         id: 1,
@@ -505,7 +475,8 @@
         stock: 6,
         detalle: '30 sobres precintados · Mega-Lucario Z ex',
         colorGradiente: 'from-blue-600/30 via-cyan-500/20 to-[#0A0E17]',
-        codigo: 'M7-JP'
+        codigo: 'M7-JP',
+        imagen: 'logo.jpeg'
       },
       {
         id: 2,
@@ -516,7 +487,8 @@
         stock: 5,
         detalle: '30 sobres precintados · Mega-Rayquaza ex',
         colorGradiente: 'from-emerald-600/30 via-teal-500/20 to-[#0A0E17]',
-        codigo: 'M6-JP'
+        codigo: 'M6-JP',
+        imagen: 'logo.jpeg'
       },
       {
         id: 3,
@@ -527,7 +499,8 @@
         stock: 2,
         detalle: '9 Cajas exclusivas · Colección 30.º Aniversario',
         colorGradiente: 'from-amber-500/30 via-red-500/20 to-[#0A0E17]',
-        codigo: '30TH-9'
+        codigo: '30TH-9',
+        imagen: 'logo.jpeg'
       },
       {
         id: 4,
@@ -538,7 +511,8 @@
         stock: 3,
         detalle: '20 sobres · Edición especial aniversario',
         colorGradiente: 'from-yellow-500/30 via-orange-500/20 to-[#0A0E17]',
-        codigo: 'M6A-JP'
+        codigo: 'M6A-JP',
+        imagen: 'logo.jpeg'
       },
       {
         id: 5,
@@ -549,7 +523,8 @@
         stock: 8,
         detalle: 'ETB precintada · Accesorios y sobres',
         colorGradiente: 'from-red-600/30 via-pink-500/20 to-[#0A0E17]',
-        codigo: 'ETB-EN'
+        codigo: 'ETB-EN',
+        imagen: 'logo.jpeg'
       },
       {
         id: 6,
@@ -560,7 +535,8 @@
         stock: 10,
         detalle: '6 sobres sellados · Ideal para abrir o guardar',
         colorGradiente: 'from-cyan-600/30 via-blue-500/20 to-[#0A0E17]',
-        codigo: 'BND-EN'
+        codigo: 'BND-EN',
+        imagen: 'logo.jpeg'
       },
       {
         id: 7,
@@ -571,7 +547,8 @@
         stock: 7,
         detalle: 'Mazo de 60 cartas listo para jugar',
         colorGradiente: 'from-purple-600/30 via-fuchsia-500/20 to-[#0A0E17]',
-        codigo: 'LBD-ES'
+        codigo: 'LBD-ES',
+        imagen: 'logo.jpeg'
       },
       {
         id: 8,
@@ -582,7 +559,8 @@
         stock: 25,
         detalle: 'Se abren en vivo en @BlooDerTGC · Hits protegidos',
         colorGradiente: 'from-neonRed/30 via-neonCyan/20 to-[#0A0E17]',
-        codigo: 'LIVE-KR'
+        codigo: 'LIVE-KR',
+        imagen: 'logo.jpeg'
       },
       {
         id: 9,
@@ -593,7 +571,8 @@
         stock: 30,
         detalle: 'Doble protección libre de ácido para tus hits',
         colorGradiente: 'from-slate-500/30 via-cyan-500/15 to-[#0A0E17]',
-        codigo: 'PROT-1'
+        codigo: 'PROT-1',
+        imagen: 'logo.jpeg'
       }
     ];
 
@@ -604,175 +583,98 @@
     let filtroCategoria = 'Todas';
     let carrito = [];
 
-    // Formateador de euros estilo España (74,90 €)
-    const formatearEuros = (valor) => {
-      return valor.toFixed(2).replace('.', ',') + ' €';
-    };
+    const formatEUR = (valor) =>
+      new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' }).format(valor);
 
-    // Estilos de etiqueta según idioma
-    const badgeIdiomaClase = (idioma) => {
-      switch (idioma) {
-        case 'Inglés': return 'bg-blue-500/20 text-blue-300 border-blue-400/40';
-        case 'Japonés': return 'bg-neonRed/20 text-red-300 border-neonRed/50';
-        case 'Español': return 'bg-neonGold/20 text-amber-200 border-neonGold/50';
-        case 'Coreano': return 'bg-neonCyan/20 text-cyan-200 border-neonCyan/50';
-        default: return 'bg-white/10 text-gray-200 border-white/20';
-      }
-    };
-
-    // Mostrar notificación toast sin usar alert()
-    function mostrarToast(mensaje, tipo = 'info') {
+    function mostrarToast(mensaje) {
       const container = document.getElementById('toast-container');
       const toast = document.createElement('div');
-      const colorBorde = tipo === 'success'
-        ? 'border-emerald-400/50 text-emerald-200'
-        : tipo === 'gold'
-        ? 'border-neonGold/60 text-neonGold'
-        : 'border-neonCyan/50 text-white';
-
-      toast.className = `toast-enter pointer-events-auto bg-[#111827]/95 backdrop-blur-md border ${colorBorde} rounded-xl px-4 py-3 text-sm font-semibold shadow-2xl flex items-center gap-2.5`;
-      toast.innerHTML = `<span class="w-2 h-2 rounded-full ${tipo === 'success' ? 'bg-emerald-400' : tipo === 'gold' ? 'bg-neonGold' : 'bg-neonCyan'} shrink-0"></span><span>${mensaje}</span>`;
+      toast.className = 'toast-enter px-4 py-3 rounded-xl bg-[#111827] border border-neonCyan/50 text-white text-sm font-semibold shadow-neon-cyan text-center';
+      toast.textContent = mensaje;
       container.appendChild(toast);
-
-      setTimeout(() => {
-        toast.style.opacity = '0';
-        toast.style.transition = 'opacity 0.25s ease';
-        setTimeout(() => toast.remove(), 260);
-      }, 2800);
+      setTimeout(() => toast.remove(), 2400);
     }
 
-    // Renderizar botones de filtros
+    function toggleMenuMovil() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    function aplicarFiltroRapido(idioma, categoria) {
+      filtroIdioma = idioma;
+      filtroCategoria = categoria;
+      renderFiltros();
+      renderProductos();
+    }
+
     function renderFiltros() {
       const langContainer = document.getElementById('lang-filters');
-      langContainer.innerHTML = idiomas.map(lang => {
-        const activo = filtroIdioma === lang;
-        return `
-          <button
-            onclick="setFiltroIdioma('${lang}')"
-            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all border ${
-              activo
-                ? 'bg-neonCyan text-[#0A0E17] border-neonCyan shadow-neon-cyan/40'
-                : 'bg-white/5 text-gray-300 border-white/10 hover:border-neonCyan/50 hover:text-white'
-            }"
-          >
-            ${lang}
-          </button>
-        `;
-      }).join('');
-
       const catContainer = document.getElementById('cat-filters');
-      catContainer.innerHTML = categorias.map(cat => {
+
+      langContainer.innerHTML = idiomas.map((lang) => {
+        const activo = filtroIdioma === lang;
+        return `<button onclick="aplicarFiltroRapido('${lang}', '${filtroCategoria}')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold border transition-all ${
+          activo
+            ? 'bg-neonCyan text-[#0A0E17] border-neonCyan shadow-neon-cyan/40'
+            : 'bg-white/5 text-gray-300 border-white/10 hover:border-neonCyan/50'
+        }">${lang}</button>`;
+      }).join('');
+
+      catContainer.innerHTML = categorias.map((cat) => {
         const activo = filtroCategoria === cat;
-        return `
-          <button
-            onclick="setFiltroCategoria('${cat}')"
-            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all border ${
-              activo
-                ? 'bg-neonRed text-white border-neonRed shadow-neon-red/40'
-                : 'bg-white/5 text-gray-300 border-white/10 hover:border-neonRed/50 hover:text-white'
-            }"
-          >
-            ${cat}
-          </button>
-        `;
+        return `<button onclick="aplicarFiltroRapido('${filtroIdioma}', '${cat}')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold border transition-all ${
+          activo
+            ? 'bg-neonRed text-white border-neonRed shadow-neon-red/40'
+            : 'bg-white/5 text-gray-300 border-white/10 hover:border-neonRed/50'
+        }">${cat}</button>`;
       }).join('');
     }
 
-    function setFiltroIdioma(lang) {
-      filtroIdioma = lang;
-      renderFiltros();
-      renderProductos();
-    }
-
-    function setFiltroCategoria(cat) {
-      filtroCategoria = cat;
-      renderFiltros();
-      renderProductos();
-    }
-
-    function aplicarFiltroRapido(lang, cat) {
-      filtroIdioma = lang;
-      filtroCategoria = cat;
-      renderFiltros();
-      renderProductos();
-    }
-
-    // Renderizar grid de productos
     function renderProductos() {
       const grid = document.getElementById('products-grid');
       const countEl = document.getElementById('results-count');
 
-      const filtrados = productos.filter(p => {
-        const okIdioma = filtroIdioma === 'Todos' || p.idioma === filtroIdioma;
-        const okCat = filtroCategoria === 'Todas' || p.categoria === filtroCategoria;
-        return okIdioma && okCat;
+      const filtrados = productos.filter((p) => {
+        const matchLang = filtroIdioma === 'Todos' || p.idioma === filtroIdioma;
+        const matchCat = filtroCategoria === 'Todas' || p.categoria === filtroCategoria;
+        return matchLang && matchCat;
       });
 
       countEl.textContent = `Mostrando ${filtrados.length} ${filtrados.length === 1 ? 'producto' : 'productos'}`;
 
-      if (filtrados.length === 0) {
-        grid.innerHTML = `
-          <div class="col-span-full py-16 text-center bg-cardDark/50 border border-white/10 rounded-2xl">
-            <p class="text-lg font-bold text-white mb-2">No hay productos con esos filtros</p>
-            <p class="text-sm text-gray-400 mb-5">Prueba a cambiar el idioma o mostrar todas las categorías.</p>
-            <button onclick="aplicarFiltroRapido('Todos','Todas')" class="px-5 py-2.5 rounded-xl bg-neonCyan text-[#0A0E17] font-bold text-sm">
-              Ver todo el catálogo
-            </button>
-          </div>
-        `;
+      if (!filtrados.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-gray-400">No hay productos con ese filtro.</div>`;
         return;
       }
 
-      grid.innerHTML = filtrados.map(p => `
-        <article class="group bg-cardDark rounded-2xl border border-white/10 hover:border-neonCyan/50 transition-all duration-300 flex flex-col overflow-hidden hover:-translate-y-1 shadow-lg">
-          <!-- Cabecera visual del producto (SVG/estética carta TCG) -->
-          <div class="relative h-44 bg-gradient-to-br ${p.colorGradiente} p-5 flex flex-col justify-between border-b border-white/10">
-            <div class="flex items-start justify-between gap-2">
-              <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase tracking-wide border ${badgeIdiomaClase(p.idioma)}">
-                ${p.idioma}
-              </span>
-              <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-[#0A0E17]/70 text-gray-300 border border-white/10">
-                ${p.categoria}
-              </span>
-            </div>
-
-            <div class="flex items-end justify-between">
-              <div class="flex items-center gap-2">
-                <div class="w-10 h-14 rounded-md border border-neonGold/50 bg-[#0A0E17]/80 shadow-md flex items-center justify-center transform -rotate-6 group-hover:rotate-0 transition-transform">
-                  <span class="text-[9px] font-black text-neonGold tracking-tighter">TCG</span>
-                </div>
-                <span class="text-xs font-extrabold tracking-widest text-white/80 bg-[#0A0E17]/50 px-2 py-0.5 rounded">
-                  ${p.codigo}
-                </span>
-              </div>
-              <span class="text-[11px] font-semibold ${p.stock <= 3 ? 'text-neonRed' : 'text-emerald-400'}">
-                ● ${p.stock} en stock
-              </span>
-            </div>
+      grid.innerHTML = filtrados.map((prod) => `
+        <article class="group rounded-2xl bg-cardDark/90 border border-white/10 hover:border-neonCyan/50 overflow-hidden flex flex-col transition-all duration-200 hover:-translate-y-1">
+          <div class="relative h-48 bg-gradient-to-br ${prod.colorGradiente} flex items-center justify-center p-4 overflow-hidden">
+            <img
+              src="${prod.imagen || 'logo.jpeg'}"
+              alt="${prod.nombre}"
+              onerror="this.onerror=null;this.src='logo.jpeg';"
+              class="w-28 h-28 rounded-full object-cover border-2 border-white/20 shadow-lg group-hover:scale-105 transition-transform duration-300"
+            />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-black/60 border border-white/10 text-[11px] font-bold text-neonCyan">
+              ${prod.idioma}
+            </span>
+            <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-black/60 border border-white/10 text-[11px] font-bold text-neonGold">
+              ${prod.codigo}
+            </span>
           </div>
-
-          <!-- Cuerpo de la tarjeta -->
-          <div class="p-5 flex-1 flex flex-col">
-            <h3 class="text-base font-bold text-white leading-snug group-hover:text-neonCyan transition-colors">
-              ${p.nombre}
-            </h3>
-            <p class="text-xs text-gray-400 mt-2 mb-5">
-              ${p.detalle}
-            </p>
-
-            <div class="mt-auto pt-4 border-t border-white/10 flex items-center justify-between gap-3">
-              <div>
-                <p class="text-[11px] text-gray-400 uppercase font-semibold">Precio</p>
-                <p class="text-xl font-black text-neonGold leading-none mt-0.5">${formatearEuros(p.precio)}</p>
-              </div>
+          <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+            <div class="space-y-1.5">
+              <p class="text-[11px] uppercase tracking-wider font-bold text-gray-400">${prod.categoria} · Stock: ${prod.stock}</p>
+              <h3 class="text-base font-extrabold text-white leading-snug">${prod.nombre}</h3>
+              <p class="text-xs text-gray-400">${prod.detalle}</p>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-white/10">
+              <span class="text-xl font-black text-neonGold">${formatEUR(prod.precio)}</span>
               <button
-                onclick="agregarAlCarrito(${p.id})"
-                class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-neonRed text-white text-xs sm:text-sm font-bold border border-white/15 hover:border-neonRed transition-all duration-200 flex items-center gap-1.5 active:scale-95"
+                onclick="agregarAlCarrito(${prod.id})"
+                class="px-4 py-2 rounded-xl bg-neonRed hover:bg-[#ff4259] text-white text-xs font-extrabold transition-all shadow-neon-red/40"
               >
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
-                </svg>
-                Añadir al carrito
+                Añadir
               </button>
             </div>
           </div>
@@ -780,102 +682,65 @@
       `).join('');
     }
 
-    // Funciones del Carrito
     function agregarAlCarrito(id) {
-      const producto = productos.find(p => p.id === id);
-      if (!producto) return;
-
-      const existente = carrito.find(item => item.id === id);
+      const prod = productos.find((p) => p.id === id);
+      if (!prod) return;
+      const existente = carrito.find((item) => item.id === id);
       if (existente) {
-        if (existente.cantidad < producto.stock) {
-          existente.cantidad++;
-          mostrarToast(`+1 "${producto.nombre}"`, 'success');
-        } else {
-          mostrarToast(`Máximo stock disponible (${producto.stock} uds.)`, 'gold');
+        if (existente.cantidad >= prod.stock) {
+          mostrarToast('Has alcanzado el stock disponible');
           return;
         }
+        existente.cantidad += 1;
       } else {
-        carrito.push({ ...producto, cantidad: 1 });
-        mostrarToast(`Añadido: "${producto.nombre}"`, 'success');
+        carrito.push({ ...prod, cantidad: 1 });
       }
-      actualizarCarritoUI();
+      renderCarrito();
+      mostrarToast(`Añadido: ${prod.nombre}`);
     }
 
     function cambiarCantidad(id, delta) {
-      const item = carrito.find(i => i.id === id);
+      const item = carrito.find((i) => i.id === id);
       if (!item) return;
-
-      const nuevaCantidad = item.cantidad + delta;
-      if (nuevaCantidad <= 0) {
-        eliminarDelCarrito(id);
-        return;
+      item.cantidad += delta;
+      if (item.cantidad <= 0) {
+        carrito = carrito.filter((i) => i.id !== id);
+      } else if (item.cantidad > item.stock) {
+        item.cantidad = item.stock;
       }
-      if (nuevaCantidad > item.stock) {
-        mostrarToast(`Solo quedan ${item.stock} unidades en stock`, 'gold');
-        return;
-      }
-      item.cantidad = nuevaCantidad;
-      actualizarCarritoUI();
+      renderCarrito();
     }
 
-    function eliminarDelCarrito(id) {
-      carrito = carrito.filter(item => item.id !== id);
-      actualizarCarritoUI();
-    }
-
-    function actualizarCarritoUI() {
-      const itemsContainer = document.getElementById('cart-items');
-      const countBadge = document.getElementById('cart-count');
-      const drawerCount = document.getElementById('drawer-count');
+    function renderCarrito() {
+      const itemsEl = document.getElementById('cart-items');
+      const countEl = document.getElementById('cart-count');
+      const drawerCountEl = document.getElementById('drawer-count');
       const subtotalEl = document.getElementById('cart-subtotal');
       const checkoutBtn = document.getElementById('checkout-btn');
 
-      const totalUnidades = carrito.reduce((acc, item) => acc + item.cantidad, 0);
-      const subtotal = carrito.reduce((acc, item) => acc + (item.precio * item.cantidad), 0);
+      const totalUnidades = carrito.reduce((acc, i) => acc + i.cantidad, 0);
+      const subtotal = carrito.reduce((acc, i) => acc + i.precio * i.cantidad, 0);
 
-      countBadge.textContent = totalUnidades;
-      drawerCount.textContent = `${totalUnidades} ${totalUnidades === 1 ? 'ud.' : 'uds.'}`;
-      subtotalEl.textContent = formatearEuros(subtotal);
+      countEl.textContent = totalUnidades;
+      drawerCountEl.textContent = `${totalUnidades} uds.`;
+      subtotalEl.textContent = formatEUR(subtotal);
       checkoutBtn.disabled = carrito.length === 0;
 
-      if (carrito.length === 0) {
-        itemsContainer.innerHTML = `
-          <div class="h-full flex flex-col items-center justify-center text-center py-12">
-            <div class="w-16 h-16 rounded-full bg-white/5 border border-white/10 flex items-center justify-center mb-4 text-gray-500">
-              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
-              </svg>
-            </div>
-            <p class="text-white font-bold">Tu carrito está vacío</p>
-            <p class="text-xs text-gray-400 mt-1 max-w-[220px]">Añade cajas selladas, sobres para directo o accesorios de protección.</p>
-          </div>
-        `;
+      if (!carrito.length) {
+        itemsEl.innerHTML = `<p class="text-sm text-gray-400 text-center py-10">Tu carrito está vacío.</p>`;
         return;
       }
 
-      itemsContainer.innerHTML = carrito.map(item => `
-        <div class="p-4 rounded-xl bg-white/5 border border-white/10 flex flex-col gap-3">
-          <div class="flex items-start justify-between gap-3">
-            <div class="min-w-0">
-              <span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold uppercase border mb-1 ${badgeIdiomaClase(item.idioma)}">
-                ${item.idioma}
-              </span>
-              <h4 class="text-sm font-bold text-white leading-snug">${item.nombre}</h4>
-              <p class="text-xs text-neonGold font-bold mt-1">${formatearEuros(item.precio)} / ud.</p>
-            </div>
-            <button onclick="eliminarDelCarrito(${item.id})" class="p-1.5 rounded-lg text-gray-500 hover:text-neonRed hover:bg-neonRed/10 transition-colors" aria-label="Eliminar producto">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
-              </svg>
-            </button>
+      itemsEl.innerHTML = carrito.map((item) => `
+        <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-white/5 border border-white/10">
+          <div class="min-w-0">
+            <p class="text-sm font-bold text-white truncate">${item.nombre}</p>
+            <p class="text-xs text-neonGold font-semibold">${formatEUR(item.precio)} c/u</p>
           </div>
-          <div class="flex items-center justify-between pt-2 border-t border-white/10">
-            <div class="inline-flex items-center rounded-lg bg-[#0A0E17] border border-white/15">
-              <button onclick="cambiarCantidad(${item.id}, -1)" class="w-8 h-8 flex items-center justify-center text-gray-300 hover:text-white font-bold">−</button>
-              <span class="w-8 text-center text-sm font-bold text-white">${item.cantidad}</span>
-              <button onclick="cambiarCantidad(${item.id}, 1)" class="w-8 h-8 flex items-center justify-center text-gray-300 hover:text-white font-bold">+</button>
-            </div>
-            <span class="text-sm font-black text-white">${formatearEuros(item.precio * item.cantidad)}</span>
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="cambiarCantidad(${item.id}, -1)" class="w-7 h-7 rounded-lg bg-white/10 text-white font-bold">-</button>
+            <span class="text-sm font-bold text-white w-5 text-center">${item.cantidad}</span>
+            <button onclick="cambiarCantidad(${item.id}, 1)" class="w-7 h-7 rounded-lg bg-white/10 text-white font-bold">+</button>
           </div>
         </div>
       `).join('');
@@ -896,31 +761,19 @@
       const drawer = document.getElementById('cart-drawer');
       backdrop.classList.add('opacity-0');
       drawer.classList.add('translate-x-full');
-      setTimeout(() => {
-        backdrop.classList.add('hidden');
-      }, 300);
+      setTimeout(() => backdrop.classList.add('hidden'), 300);
     }
 
     function finalizarPedidoDemo() {
-      if (carrito.length === 0) return;
-      const total = carrito.reduce((acc, item) => acc + (item.precio * item.cantidad), 0);
       carrito = [];
-      actualizarCarritoUI();
+      renderCarrito();
       cerrarCarrito();
-      mostrarToast(`¡Pedido demo registrado! Total: ${formatearEuros(total)}. Gracias por apoyar a BlooDerTGC.`, 'gold');
+      mostrarToast('Pedido demo registrado. ¡Gracias por apoyar a BlooDerTGC!');
     }
 
-    function toggleMenuMovil() {
-      const menu = document.getElementById('mobile-menu');
-      menu.classList.toggle('hidden');
-    }
-
-    // Inicialización al cargar
-    document.addEventListener('DOMContentLoaded', () => {
-      renderFiltros();
-      renderProductos();
-      actualizarCarritoUI();
-    });
+    renderFiltros();
+    renderProductos();
+    renderCarrito();
   </script>
 </body>
 </html>
