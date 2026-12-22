@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BlooDerTGC | Tienda Online de Cartas Pokémon TCG</title>
+  <!-- Fuente Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            bgDark: '#0A0E17',
+            cardDark: '#111827',
+            neonRed: '#FF2A44',
+            neonCyan: '#00E5FF',
+            neonGold: '#F5C451',
+          },
+          boxShadow: {
+            'neon-red': '0 0 20px rgba(255, 42, 68, 0.35)',
+            'neon-cyan': '0 0 20px rgba(0, 229, 255, 0.35)',
+            'neon-gold': '0 0 18px rgba(245, 196, 81, 0.3)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #0A0E17;
+      color: #F3F4F6;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(0, 229, 255, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(255, 42, 68, 0.09) 0%, transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(245, 196, 81, 0.04) 0%, transparent 45%);
+      background-attachment: fixed;
+    }
+
+    /* Efecto de brillo sutil en bordes */
+    .glow-border {
+      position: relative;
+    }
+    .glow-border::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: 1rem;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(0,229,255,0.45), rgba(255,42,68,0.45), rgba(245,196,81,0.35));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    /* Scrollbar personalizada */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0A0E17;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1F2937;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #FF2A44;
+    }
+
+    /* Animación de entrada para toast */
+    @keyframes slideUpFade {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .toast-enter {
+      animation: slideUpFade 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased overflow-x-hidden">
+
+  <!-- ========================================================= -->
+  <!-- 1. HEADER STICKY                                          -->
+  <!-- ========================================================= -->
+  <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-[#0A0E17]/85 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      
+      <!-- Logo BlooDerTGC (SVG Circular estilo neón inspirado en el logo) -->
+      <a href="#inicio" class="flex items-center gap-3 group shrink-0">
+        <div class="relative w-11 h-11 sm:w-12 sm:h-12 rounded-full p-0.5 bg-gradient-to-tr from-neonCyan via-neonGold to-neonRed shadow-neon-cyan group-hover:shadow-neon-red transition-all duration-300">
+          <div class="w-full h-full rounded-full bg-[#0A0E17] flex items-center justify-center overflow-hidden">
+            <!-- Icono SVG estilizado Pokéball + Llama Charizard -->
+            <svg viewBox="0 0 64 64" class="w-9 h-9" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo BlooDerTGC">
+              <circle cx="32" cy="32" r="28" stroke="#00E5FF" stroke-width="2.5"/>
+              <path d="M8 32H56" stroke="#FF2A44" stroke-width="2.5"/>
+              <path d="M32 10C37 18 44 21 44 30C44 36.6 38.6 42 32 42C25.4 42 20 36.6 20 30C20 24 24 20 27 17C26 22 29 24 31 24C29 19 30 14 32 10Z" fill="#FF2A44" stroke="#F5C451" stroke-width="1.5"/>
+              <circle cx="32" cy="32" r="6" fill="#0A0E17" stroke="#00E5FF" stroke-width="2.5"/>
+              <circle cx="32" cy="32" r="2.2" fill="#F5C451"/>
+            </svg>
+          </div>
+        </div>
+        <div class="flex flex-col leading-none">
+          <span class="text-lg sm:text-xl font-black tracking-wider bg-gradient-to-r from-neonRed via-orange-400 to-neonGold bg-clip-text text-transparent drop-shadow-[0_0_8px_rgba(255,42,68,0.45)]">
+            BLOODER
+          </span>
+          <span class="text-[10px] sm:text-xs font-extrabold tracking-[0.28em] text-neonCyan mt-0.5">
+            TGC
+          </span>
+        </div>
+      </a>
+
+      <!-- Navegación Desktop -->
+      <nav class="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-semibold text-gray-300">
+        <a href="#inicio" class="hover:text-neonCyan transition-colors">Inicio</a>
+        <a href="#catalogo" onclick="aplicarFiltroRapido('Todos','Sellado')" class="hover:text-neonCyan transition-colors">Producto Sellado</a>
+        <a href="#catalogo" onclick="aplicarFiltroRapido('Coreano','Sobres')" class="hover:text-neonCyan transition-colors">Sobres Directo</a>
+        <a href="#catalogo" onclick="aplicarFiltroRapido('Todos','Accesorios')" class="hover:text-neonCyan transition-colors">Accesorios</a>
+        <a href="#tiktok" class="hover:text-neonRed transition-colors">Contacto / TikTok</a>
+      </nav>
+
+      <!-- Botón Carrito + Menú Móvil -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button
+          id="open-cart-btn"
+          onclick="abrirCarrito()"
+          class="relative flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-neonCyan/40 hover:border-neonCyan text-white text-sm font-semibold transition-all duration-200 shadow-neon-cyan/20"
+          aria-label="Abrir carrito de compras"
+        >
+          <svg class="w-5 h-5 text-neonCyan" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+          </svg>
+          <span class="hidden sm:inline">Carrito</span>
+          <span id="cart-count" class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-full bg-neonRed text-white text-xs font-extrabold shadow-neon-red">
+            0
+          </span>
+        </button>
+
+        <!-- Botón Menú Móvil -->
+        <button
+          id="mobile-menu-btn"
+          onclick="toggleMenuMovil()"
+          class="md:hidden p-2.5 rounded-xl bg-white/5 border border-white/10 text-gray-200 hover:text-neonCyan"
+          aria-label="Abrir menú de navegación"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navegación Móvil Desplegable -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-[#0A0E17]/95 backdrop-blur-lg px-4 py-4 space-y-2">
+      <a href="#inicio" onclick="toggleMenuMovil()" class="block px-3 py-2.5 rounded-xl text-gray-200 hover:bg-white/5 hover:text-neonCyan font-medium">Inicio</a>
+      <a href="#catalogo" onclick="aplicarFiltroRapido('Todos','Sellado'); toggleMenuMovil();" class="block px-3 py-2.5 rounded-xl text-gray-200 hover:bg-white/5 hover:text-neonCyan font-medium">Producto Sellado</a>
+      <a href="#catalogo" onclick="aplicarFiltroRapido('Coreano','Sobres'); toggleMenuMovil();" class="block px-3 py-2.5 rounded-xl text-gray-200 hover:bg-white/5 hover:text-neonCyan font-medium">Sobres Directo</a>
+      <a href="#catalogo" onclick="aplicarFiltroRapido('Todos','Accesorios'); toggleMenuMovil();" class="block px-3 py-2.5 rounded-xl text-gray-200 hover:bg-white/5 hover:text-neonCyan font-medium">Accesorios</a>
+      <a href="#tiktok" onclick="toggleMenuMovil()" class="block px-3 py-2.5 rounded-xl text-neonRed hover:bg-white/5 font-semibold">Contacto / TikTok</a>
+    </div>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- 2. SECCIÓN HERO                                           -->
+  <!-- ========================================================= -->
+  <main class="flex-1">
+    <section id="inicio" class="relative overflow-hidden py-14 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        
+        <!-- Texto Principal -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-neonGold/40 text-neonGold text-xs font-bold tracking-wide uppercase">
+            <span class="w-2 h-2 rounded-full bg-neonRed animate-pulse"></span>
+            Especial 30th Celebration · Stock en España
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.1]">
+            BlooDer<span class="text-neonRed">TGC</span> -
+            <span class="block mt-1 bg-gradient-to-r from-neonCyan via-white to-neonGold bg-clip-text text-transparent">
+              Coleccionismo con Cabeza
+            </span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-gray-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+            Cartas Pokémon TCG: <strong class="text-white">30th Celebration</strong>, sellado, singles y pulls en español, inglés, japonés y coreano.
+          </p>
+
+          <!-- Botones CTA -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+            <a href="#catalogo" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gradient-to-r from-neonRed to-[#D91632] hover:from-[#ff4259] hover:to-neonRed text-white font-bold text-sm sm:text-base shadow-neon-red transition-all duration-200 hover:-translate-y-0.5 text-center">
+              Ver Catálogo
+            </a>
+            <a href="#tiktok" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-white/5 hover:bg-neonCyan/10 border border-neonCyan/60 text-neonCyan font-bold text-sm sm:text-base shadow-neon-cyan/20 transition-all duration-200 hover:-translate-y-0.5 flex items-center justify-center gap-2">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+              </svg>
+              Directos en TikTok
+            </a>
+          </div>
+
+          <!-- Puntos de confianza -->
+          <div class="pt-4 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0 border-t border-white/10">
+            <div>
+              <p class="text-lg sm:text-xl font-black text-white">24-48 h</p>
+              <p class="text-xs text-gray-400">Envío certificado</p>
+            </div>
+            <div>
+              <p class="text-lg sm:text-xl font-black text-neonCyan">100%</p>
+              <p class="text-xs text-gray-400">Original precintado</p>
+            </div>
+            <div>
+              <p class="text-lg sm:text-xl font-black text-neonGold">4 Idiomas</p>
+              <p class="text-xs text-gray-400">EN · JP · ES · KR</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual Circular Emblema Hero -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative w-64 h-64 sm:w-80 sm:h-80 lg:w-96 lg:h-96 flex items-center justify-center">
+            <!-- Anillos neón giratorios/sutiles -->
+            <div class="absolute inset-0 rounded-full border-2 border-neonCyan/40 shadow-neon-cyan"></div>
+            <div class="absolute inset-3 rounded-full border-2 border-neonRed/50 shadow-neon-red"></div>
+            <div class="relative w-[84%] h-[84%] rounded-full bg-[#0D1321] border border-white/10 flex flex-col items-center justify-center p-6 text-center overflow-hidden">
+              <div class="absolute -top-12 -right-12 w-32 h-32 bg-neonRed/25 rounded-full blur-2xl"></div>
+              <div class="absolute -bottom-12 -left-12 w-32 h-32 bg-neonCyan/25 rounded-full blur-2xl"></div>
+              
+              <!-- Emblema SVG Protagonista -->
+              <svg viewBox="0 0 120 120" class="w-28 h-28 sm:w-36 sm:h-36 mb-2 drop-shadow-[0_0_16px_rgba(255,42,68,0.5)]" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="60" cy="60" r="52" fill="#0A0E17" stroke="url(#gradRing)" stroke-width="4"/>
+                <path d="M12 60H108" stroke="#00E5FF" stroke-width="3" stroke-opacity="0.7"/>
+                <path d="M60 18C68 33 82 40 82 57C82 70 72 80 60 80C48 80 38 70 38 57C38 46 46 39 51 34C49 43 54 47 58 47C54 37 56 26 60 18Z" fill="url(#gradFlame)" stroke="#F5C451" stroke-width="2.2"/>
+                <circle cx="60" cy="60" r="12" fill="#0A0E17" stroke="#00E5FF" stroke-width="3.5"/>
+                <circle cx="60" cy="60" r="4.5" fill="#F5C451"/>
+                <defs>
+                  <linearGradient id="gradRing" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#00E5FF"/>
+                    <stop offset="0.5" stop-color="#F5C451"/>
+                    <stop offset="1" stop-color="#FF2A44"/>
+                  </linearGradient>
+                  <linearGradient id="gradFlame" x1="38" y1="18" x2="82" y2="80" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#FF2A44"/>
+                    <stop offset="1" stop-color="#F5C451"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+              <span class="text-2xl sm:text-3xl font-black tracking-wider bg-gradient-to-r from-neonRed via-orange-400 to-neonGold bg-clip-text text-transparent">
+                BLOODER
+              </span>
+              <span class="mt-1 px-4 py-0.5 rounded-full bg-neonGold/15 border border-neonGold/50 text-neonGold text-xs font-extrabold tracking-[0.3em]">
+                TGC
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 3. FILTROS INTERACTIVOS Y 4. CATÁLOGO DE PRODUCTOS        -->
+    <!-- ========================================================= -->
+    <section id="catalogo" class="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      
+      <!-- Encabezado de Sección -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-black text-white">
+            Catálogo <span class="text-neonCyan">Destacado</span>
+          </h2>
+          <p class="text-sm sm:text-base text-gray-400 mt-1">
+            Filtra por idioma o categoría para encontrar producto sellado, sobres de directo y protección.
+          </p>
+        </div>
+        <p id="results-count" class="text-xs sm:text-sm font-semibold text-neonGold bg-neonGold/10 border border-neonGold/30 px-3.5 py-1.5 rounded-full self-start md:self-auto">
+          Mostrando 9 productos
+        </p>
+      </div>
+
+      <!-- Barra de Filtros -->
+      <div class="bg-cardDark/80 backdrop-blur border border-white/10 rounded-2xl p-4 sm:p-5 mb-8 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        
+        <!-- Filtro Idioma -->
+        <div class="space-y-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-gray-400 block">Idioma</span>
+          <div id="lang-filters" class="flex flex-wrap gap-2">
+            <!-- Botones generados por JS -->
+          </div>
+        </div>
+
+        <!-- Filtro Categoría -->
+        <div class="space-y-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-gray-400 block">Categoría</span>
+          <div id="cat-filters" class="flex flex-wrap gap-2">
+            <!-- Botones generados por JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Grid de Productos -->
+      <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Tarjetas generadas dinámicamente por JS -->
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 7. SECCIÓN DESTACADA: DIRECTOS EN TIKTOK                  -->
+    <!-- ========================================================= -->
+    <section id="tiktok" class="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="glow-border rounded-3xl bg-gradient-to-br from-[#111827] via-[#0F172A] to-[#1A1025] p-6 sm:p-10 lg:p-12 overflow-hidden relative">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+          
+          <div class="lg:col-span-7 space-y-5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neonRed/15 border border-neonRed/40 text-neonRed text-xs font-bold uppercase tracking-wider">
+              <span class="w-2 h-2 rounded-full bg-neonRed animate-ping"></span>
+              En Vivo · @BlooDerTGC
+            </div>
+            
+            <h2 class="text-2xl sm:text-4xl font-black text-white leading-tight">
+              Únete a los directos de <span class="text-neonCyan">TikTok</span>
+            </h2>
+            
+            <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+              Vive la emoción del <strong class="text-white">rip &amp; ship</strong> en directo con total transparencia. En nuestros directos combinamos lo mejor de ambos mundos para que disfrutes sin gastar de más:
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+              <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                <p class="text-neonCyan font-bold text-sm mb-1">🇰🇷 Sobres Coreanos Económicos</p>
+                <p class="text-xs text-gray-400 leading-relaxed">Packs de 5 sobres por solo 10,00 € para abrir en grupo, buscar artes increíbles y mantener el chat encendido.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                <p class="text-neonGold font-bold text-sm mb-1">🔥 Hits en Inglés y Japonés</p>
+                <p class="text-xs text-gray-400 leading-relaxed">Aperturas de cajas fuertes como 30th Celebration, Aura Seeker M7 y Storm Emeralda M6. Cada hit sale protegido al instante.</p>
+              </div>
+            </div>
+
+            <div class="pt-2 flex flex-wrap gap-3">
+              <a href="https://www.tiktok.com/@BlooDerTGC" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-xl bg-neonCyan text-[#0A0E17] font-extrabold text-sm hover:bg-[#33eaff] transition-all shadow-neon-cyan inline-flex items-center gap-2">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                </svg>
+                Seguir a @BlooDerTGC
+              </a>
+              <button onclick="aplicarFiltroRapido('Coreano','Sobres'); document.getElementById('catalogo').scrollIntoView({behavior:'smooth'});" class="px-6 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-white font-semibold text-sm transition-all">
+                Ver Pack de Directo (10 €)
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl bg-[#0A0E17]/80 border border-white/10 p-6 space-y-4">
+              <h3 class="text-white font-bold text-base flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-neonGold"></span>
+                ¿Cómo funcionan los directos?
+              </h3>
+              <ol class="space-y-3 text-sm text-gray-300">
+                <li class="flex gap-3">
+                  <span class="shrink-0 w-6 h-6 rounded-full bg-neonCyan/20 text-neonCyan font-bold text-xs flex items-center justify-center">1</span>
+                  <span>Elige tus sobres o pack de directo en la web o en el chat.</span>
+                </li>
+                <li class="flex gap-3">
+                  <span class="shrink-0 w-6 h-6 rounded-full bg-neonRed/20 text-neonRed font-bold text-xs flex items-center justify-center">2</span>
+                  <span>Los abrimos <strong class="text-white">en vivo delante de ti</strong> y enseñamos cada pull.</span>
+                </li>
+                <li class="flex gap-3">
+                  <span class="shrink-0 w-6 h-6 rounded-full bg-neonGold/20 text-neonGold font-bold text-xs flex items-center justify-center">3</span>
+                  <span>Todos los hits van directos a <strong class="text-white">penny sleeve + toploader</strong>.</span>
+                </li>
+                <li class="flex gap-3">
+                  <span class="shrink-0 w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xs flex items-center justify-center">4</span>
+                  <span>Envío certificado a toda España en <strong class="text-white">24-48 h laborables</strong>.</span>
+                </li>
+              </ol>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- 8. FOOTER                                                 -->
+  <!-- ========================================================= -->
+  <footer class="mt-auto border-t border-white/10 bg-[#070A11]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <!-- Columna 1: Marca -->
+        <div class="space-y-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xl font-black tracking-wider bg-gradient-to-r from-neonRed to-neonGold bg-clip-text text-transparent">BLOODER</span>
+            <span class="text-xs font-extrabold tracking-[0.25em] text-neonCyan">TGC</span>
+          </div>
+          <p class="text-sm text-gray-400 leading-relaxed max-w-xs">
+            Tu tienda especializada en Pokémon TCG. Producto sellado, sobres para directos en TikTok y accesorios de protección.
+          </p>
+          <a href="https://www.tiktok.com/@BlooDerTGC" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-semibold text-neonCyan hover:text-white transition-colors">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+            </svg>
+            @BlooDerTGC en TikTok
+          </a>
+        </div>
+
+        <!-- Columna 2: Envíos y Política -->
+        <div class="space-y-3">
+          <h4 class="text-sm font-bold uppercase tracking-wider text-white">Envíos Certificados en España</h4>
+          <p class="text-sm text-gray-400 leading-relaxed">
+            Todos los pedidos se envían desde España con número de seguimiento en <strong class="text-gray-200">24-48 h laborables</strong>. Embalaje reforzado con burbuja para que tus cajas precintadas lleguen impecables.
+          </p>
+        </div>
+
+        <!-- Columna 3: Aviso Legal Básico -->
+        <div class="space-y-3">
+          <h4 class="text-sm font-bold uppercase tracking-wider text-white">Aviso Legal</h4>
+          <p class="text-xs text-gray-400 leading-relaxed">
+            Tienda demo creada para <strong class="text-gray-300">BlooDerTGC</strong>. Pokémon y sus marcas relacionadas son propiedad de The Pokémon Company / Nintendo / Game Freak. Los precios mostrados incluyen impuestos (IVA).
+          </p>
+        </div>
+
+      </div>
+
+      <div class="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-500">
+        <p>© 2026 BlooDerTGC. Todos los derechos reservados.</p>
+        <p>Hecho con pasión por el coleccionismo TCG · España</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- 6. CARRITO LATERAL (DRAWER)                               -->
+  <!-- ========================================================= -->
+  <div id="cart-backdrop" onclick="cerrarCarrito()" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300"></div>
+
+  <aside id="cart-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-[#0D1321] border-l border-white/10 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <!-- Cabecera Carrito -->
+    <div class="px-6 py-5 border-b border-white/10 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <svg class="w-5 h-5 text-neonCyan" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+        </svg>
+        <h3 class="text-lg font-extrabold text-white">Tu Carrito</h3>
+        <span id="drawer-count" class="text-xs font-bold px-2 py-0.5 rounded-full bg-white/10 text-neonCyan">0 uds.</span>
+      </div>
+      <button onclick="cerrarCarrito()" class="p-2 rounded-lg text-gray-400 hover:text-white hover:bg-white/10 transition-colors" aria-label="Cerrar carrito">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Lista de Productos en el Carrito -->
+    <div id="cart-items" class="flex-1 overflow-y-auto px-6 py-5 space-y-4">
+      <!-- Renderizado por JS -->
+    </div>
+
+    <!-- Pie del Carrito -->
+    <div class="px-6 py-5 border-t border-white/10 bg-[#0A0E17] space-y-4">
+      <div class="flex items-center justify-between text-sm text-gray-400">
+        <span>Envío certificado (España)</span>
+        <span class="text-emerald-400 font-semibold">Gratis (+100 €)</span>
+      </div>
+      <div class="flex items-center justify-between">
+        <span class="text-base font-bold text-white">Subtotal</span>
+        <span id="cart-subtotal" class="text-2xl font-black text-neonGold">0,00 €</span>
+      </div>
+      <button
+        id="checkout-btn"
+        onclick="finalizarPedidoDemo()"
+        class="w-full py-3.5 rounded-xl bg-gradient-to-r from-neonRed to-[#D91632] hover:from-[#ff4259] hover:to-neonRed text-white font-bold text-sm shadow-neon-red transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+      >
+        Finalizar pedido (Demo)
+      </button>
+      <p class="text-[11px] text-center text-gray-500">
+        Esta es una tienda demostrativa. No se realizará ningún cobro real.
+      </p>
+    </div>
+  </aside>
+
+  <!-- Contenedor de Notificaciones Toast (sustituye a alert) -->
+  <div id="toast-container" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] flex flex-col gap-2 pointer-events-none px-4 w-full max-w-sm"></div>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT: DATOS, FILTROS, RENDER Y CARRITO              -->
+  <!-- ========================================================= -->
+  <script>
+    // Catálogo realista de productos BlooDerTGC
+    const productos = [
+      {
+        id: 1,
+        nombre: 'Booster Box Aura Seeker M7',
+        idioma: 'Japonés',
+        categoria: 'Sellado',
+        precio: 74.90,
+        stock: 6,
+        detalle: '30 sobres precintados · Mega-Lucario Z ex',
+        colorGradiente: 'from-blue-600/30 via-cyan-500/20 to-[#0A0E17]',
+        codigo: 'M7-JP'
+      },
+      {
+        id: 2,
+        nombre: 'Booster Box Storm Emeralda M6',
+        idioma: 'Japonés',
+        categoria: 'Sellado',
+        precio: 72.90,
+        stock: 5,
+        detalle: '30 sobres precintados · Mega-Rayquaza ex',
+        colorGradiente: 'from-emerald-600/30 via-teal-500/20 to-[#0A0E17]',
+        codigo: 'M6-JP'
+      },
+      {
+        id: 3,
+        nombre: 'Set Completo First Partner 30th Celebration',
+        idioma: 'Japonés',
+        categoria: 'Sellado',
+        precio: 149.90,
+        stock: 2,
+        detalle: '9 Cajas exclusivas · Colección 30.º Aniversario',
+        colorGradiente: 'from-amber-500/30 via-red-500/20 to-[#0A0E17]',
+        codigo: '30TH-9'
+      },
+      {
+        id: 4,
+        nombre: 'Booster Box 20 Sobres 30th Celebration m6a',
+        idioma: 'Japonés',
+        categoria: 'Sellado',
+        precio: 146.90,
+        stock: 3,
+        detalle: '20 sobres · Edición especial aniversario',
+        colorGradiente: 'from-yellow-500/30 via-orange-500/20 to-[#0A0E17]',
+        codigo: 'M6A-JP'
+      },
+      {
+        id: 5,
+        nombre: 'Elite Trainer Box 30th Celebration',
+        idioma: 'Inglés',
+        categoria: 'Sellado',
+        precio: 59.90,
+        stock: 8,
+        detalle: 'ETB precintada · Accesorios y sobres',
+        colorGradiente: 'from-red-600/30 via-pink-500/20 to-[#0A0E17]',
+        codigo: 'ETB-EN'
+      },
+      {
+        id: 6,
+        nombre: 'Booster Bundle 6 Sobres 30th Celebration',
+        idioma: 'Inglés',
+        categoria: 'Sellado',
+        precio: 39.90,
+        stock: 10,
+        detalle: '6 sobres sellados · Ideal para abrir o guardar',
+        colorGradiente: 'from-cyan-600/30 via-blue-500/20 to-[#0A0E17]',
+        codigo: 'BND-EN'
+      },
+      {
+        id: 7,
+        nombre: 'Baraja Combate de Liga Mewtwo ex del Team Rocket',
+        idioma: 'Español',
+        categoria: 'Sellado',
+        precio: 24.99,
+        stock: 7,
+        detalle: 'Mazo de 60 cartas listo para jugar',
+        colorGradiente: 'from-purple-600/30 via-fuchsia-500/20 to-[#0A0E17]',
+        codigo: 'LBD-ES'
+      },
+      {
+        id: 8,
+        nombre: 'Pack 5 Sobres Coreanos (Apertura en Directo TikTok)',
+        idioma: 'Coreano',
+        categoria: 'Sobres',
+        precio: 10.00,
+        stock: 25,
+        detalle: 'Se abren en vivo en @BlooDerTGC · Hits protegidos',
+        colorGradiente: 'from-neonRed/30 via-neonCyan/20 to-[#0A0E17]',
+        codigo: 'LIVE-KR'
+      },
+      {
+        id: 9,
+        nombre: 'Pack Protección: 100 Penny Sleeves + 25 Toploaders',
+        idioma: 'Español',
+        categoria: 'Accesorios',
+        precio: 8.90,
+        stock: 30,
+        detalle: 'Doble protección libre de ácido para tus hits',
+        colorGradiente: 'from-slate-500/30 via-cyan-500/15 to-[#0A0E17]',
+        codigo: 'PROT-1'
+      }
+    ];
+
+    const idiomas = ['Todos', 'Inglés', 'Japonés', 'Español', 'Coreano'];
+    const categorias = ['Todas', 'Sellado', 'Sobres', 'Accesorios'];
+
+    let filtroIdioma = 'Todos';
+    let filtroCategoria = 'Todas';
+    let carrito = [];
+
+    // Formateador de euros estilo España (74,90 €)
+    const formatearEuros = (valor) => {
+      return valor.toFixed(2).replace('.', ',') + ' €';
+    };
+
+    // Estilos de etiqueta según idioma
+    const badgeIdiomaClase = (idioma) => {
+      switch (idioma) {
+        case 'Inglés': return 'bg-blue-500/20 text-blue-300 border-blue-400/40';
+        case 'Japonés': return 'bg-neonRed/20 text-red-300 border-neonRed/50';
+        case 'Español': return 'bg-neonGold/20 text-amber-200 border-neonGold/50';
+        case 'Coreano': return 'bg-neonCyan/20 text-cyan-200 border-neonCyan/50';
+        default: return 'bg-white/10 text-gray-200 border-white/20';
+      }
+    };
+
+    // Mostrar notificación toast sin usar alert()
+    function mostrarToast(mensaje, tipo = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colorBorde = tipo === 'success'
+        ? 'border-emerald-400/50 text-emerald-200'
+        : tipo === 'gold'
+        ? 'border-neonGold/60 text-neonGold'
+        : 'border-neonCyan/50 text-white';
+
+      toast.className = `toast-enter pointer-events-auto bg-[#111827]/95 backdrop-blur-md border ${colorBorde} rounded-xl px-4 py-3 text-sm font-semibold shadow-2xl flex items-center gap-2.5`;
+      toast.innerHTML = `<span class="w-2 h-2 rounded-full ${tipo === 'success' ? 'bg-emerald-400' : tipo === 'gold' ? 'bg-neonGold' : 'bg-neonCyan'} shrink-0"></span><span>${mensaje}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => toast.remove(), 260);
+      }, 2800);
+    }
+
+    // Renderizar botones de filtros
+    function renderFiltros() {
+      const langContainer = document.getElementById('lang-filters');
+      langContainer.innerHTML = idiomas.map(lang => {
+        const activo = filtroIdioma === lang;
+        return `
+          <button
+            onclick="setFiltroIdioma('${lang}')"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all border ${
+              activo
+                ? 'bg-neonCyan text-[#0A0E17] border-neonCyan shadow-neon-cyan/40'
+                : 'bg-white/5 text-gray-300 border-white/10 hover:border-neonCyan/50 hover:text-white'
+            }"
+          >
+            ${lang}
+          </button>
+        `;
+      }).join('');
+
+      const catContainer = document.getElementById('cat-filters');
+      catContainer.innerHTML = categorias.map(cat => {
+        const activo = filtroCategoria === cat;
+        return `
+          <button
+            onclick="setFiltroCategoria('${cat}')"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all border ${
+              activo
+                ? 'bg-neonRed text-white border-neonRed shadow-neon-red/40'
+                : 'bg-white/5 text-gray-300 border-white/10 hover:border-neonRed/50 hover:text-white'
+            }"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function setFiltroIdioma(lang) {
+      filtroIdioma = lang;
+      renderFiltros();
+      renderProductos();
+    }
+
+    function setFiltroCategoria(cat) {
+      filtroCategoria = cat;
+      renderFiltros();
+      renderProductos();
+    }
+
+    function aplicarFiltroRapido(lang, cat) {
+      filtroIdioma = lang;
+      filtroCategoria = cat;
+      renderFiltros();
+      renderProductos();
+    }
+
+    // Renderizar grid de productos
+    function renderProductos() {
+      const grid = document.getElementById('products-grid');
+      const countEl = document.getElementById('results-count');
+
+      const filtrados = productos.filter(p => {
+        const okIdioma = filtroIdioma === 'Todos' || p.idioma === filtroIdioma;
+        const okCat = filtroCategoria === 'Todas' || p.categoria === filtroCategoria;
+        return okIdioma && okCat;
+      });
+
+      countEl.textContent = `Mostrando ${filtrados.length} ${filtrados.length === 1 ? 'producto' : 'productos'}`;
+
+      if (filtrados.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full py-16 text-center bg-cardDark/50 border border-white/10 rounded-2xl">
+            <p class="text-lg font-bold text-white mb-2">No hay productos con esos filtros</p>
+            <p class="text-sm text-gray-400 mb-5">Prueba a cambiar el idioma o mostrar todas las categorías.</p>
+            <button onclick="aplicarFiltroRapido('Todos','Todas')" class="px-5 py-2.5 rounded-xl bg-neonCyan text-[#0A0E17] font-bold text-sm">
+              Ver todo el catálogo
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtrados.map(p => `
+        <article class="group bg-cardDark rounded-2xl border border-white/10 hover:border-neonCyan/50 transition-all duration-300 flex flex-col overflow-hidden hover:-translate-y-1 shadow-lg">
+          <!-- Cabecera visual del producto (SVG/estética carta TCG) -->
+          <div class="relative h-44 bg-gradient-to-br ${p.colorGradiente} p-5 flex flex-col justify-between border-b border-white/10">
+            <div class="flex items-start justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase tracking-wide border ${badgeIdiomaClase(p.idioma)}">
+                ${p.idioma}
+              </span>
+              <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-[#0A0E17]/70 text-gray-300 border border-white/10">
+                ${p.categoria}
+              </span>
+            </div>
+
+            <div class="flex items-end justify-between">
+              <div class="flex items-center gap-2">
+                <div class="w-10 h-14 rounded-md border border-neonGold/50 bg-[#0A0E17]/80 shadow-md flex items-center justify-center transform -rotate-6 group-hover:rotate-0 transition-transform">
+                  <span class="text-[9px] font-black text-neonGold tracking-tighter">TCG</span>
+                </div>
+                <span class="text-xs font-extrabold tracking-widest text-white/80 bg-[#0A0E17]/50 px-2 py-0.5 rounded">
+                  ${p.codigo}
+                </span>
+              </div>
+              <span class="text-[11px] font-semibold ${p.stock <= 3 ? 'text-neonRed' : 'text-emerald-400'}">
+                ● ${p.stock} en stock
+              </span>
+            </div>
+          </div>
+
+          <!-- Cuerpo de la tarjeta -->
+          <div class="p-5 flex-1 flex flex-col">
+            <h3 class="text-base font-bold text-white leading-snug group-hover:text-neonCyan transition-colors">
+              ${p.nombre}
+            </h3>
+            <p class="text-xs text-gray-400 mt-2 mb-5">
+              ${p.detalle}
+            </p>
+
+            <div class="mt-auto pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+              <div>
+                <p class="text-[11px] text-gray-400 uppercase font-semibold">Precio</p>
+                <p class="text-xl font-black text-neonGold leading-none mt-0.5">${formatearEuros(p.precio)}</p>
+              </div>
+              <button
+                onclick="agregarAlCarrito(${p.id})"
+                class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-neonRed text-white text-xs sm:text-sm font-bold border border-white/15 hover:border-neonRed transition-all duration-200 flex items-center gap-1.5 active:scale-95"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+                </svg>
+                Añadir al carrito
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // Funciones del Carrito
+    function agregarAlCarrito(id) {
+      const producto = productos.find(p => p.id === id);
+      if (!producto) return;
+
+      const existente = carrito.find(item => item.id === id);
+      if (existente) {
+        if (existente.cantidad < producto.stock) {
+          existente.cantidad++;
+          mostrarToast(`+1 "${producto.nombre}"`, 'success');
+        } else {
+          mostrarToast(`Máximo stock disponible (${producto.stock} uds.)`, 'gold');
+          return;
+        }
+      } else {
+        carrito.push({ ...producto, cantidad: 1 });
+        mostrarToast(`Añadido: "${producto.nombre}"`, 'success');
+      }
+      actualizarCarritoUI();
+    }
+
+    function cambiarCantidad(id, delta) {
+      const item = carrito.find(i => i.id === id);
+      if (!item) return;
+
+      const nuevaCantidad = item.cantidad + delta;
+      if (nuevaCantidad <= 0) {
+        eliminarDelCarrito(id);
+        return;
+      }
+      if (nuevaCantidad > item.stock) {
+        mostrarToast(`Solo quedan ${item.stock} unidades en stock`, 'gold');
+        return;
+      }
+      item.cantidad = nuevaCantidad;
+      actualizarCarritoUI();
+    }
+
+    function eliminarDelCarrito(id) {
+      carrito = carrito.filter(item => item.id !== id);
+      actualizarCarritoUI();
+    }
+
+    function actualizarCarritoUI() {
+      const itemsContainer = document.getElementById('cart-items');
+      const countBadge = document.getElementById('cart-count');
+      const drawerCount = document.getElementById('drawer-count');
+      const subtotalEl = document.getElementById('cart-subtotal');
+      const checkoutBtn = document.getElementById('checkout-btn');
+
+      const totalUnidades = carrito.reduce((acc, item) => acc + item.cantidad, 0);
+      const subtotal = carrito.reduce((acc, item) => acc + (item.precio * item.cantidad), 0);
+
+      countBadge.textContent = totalUnidades;
+      drawerCount.textContent = `${totalUnidades} ${totalUnidades === 1 ? 'ud.' : 'uds.'}`;
+      subtotalEl.textContent = formatearEuros(subtotal);
+      checkoutBtn.disabled = carrito.length === 0;
+
+      if (carrito.length === 0) {
+        itemsContainer.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12">
+            <div class="w-16 h-16 rounded-full bg-white/5 border border-white/10 flex items-center justify-center mb-4 text-gray-500">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+              </svg>
+            </div>
+            <p class="text-white font-bold">Tu carrito está vacío</p>
+            <p class="text-xs text-gray-400 mt-1 max-w-[220px]">Añade cajas selladas, sobres para directo o accesorios de protección.</p>
+          </div>
+        `;
+        return;
+      }
+
+      itemsContainer.innerHTML = carrito.map(item => `
+        <div class="p-4 rounded-xl bg-white/5 border border-white/10 flex flex-col gap-3">
+          <div class="flex items-start justify-between gap-3">
+            <div class="min-w-0">
+              <span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold uppercase border mb-1 ${badgeIdiomaClase(item.idioma)}">
+                ${item.idioma}
+              </span>
+              <h4 class="text-sm font-bold text-white leading-snug">${item.nombre}</h4>
+              <p class="text-xs text-neonGold font-bold mt-1">${formatearEuros(item.precio)} / ud.</p>
+            </div>
+            <button onclick="eliminarDelCarrito(${item.id})" class="p-1.5 rounded-lg text-gray-500 hover:text-neonRed hover:bg-neonRed/10 transition-colors" aria-label="Eliminar producto">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+              </svg>
+            </button>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-white/10">
+            <div class="inline-flex items-center rounded-lg bg-[#0A0E17] border border-white/15">
+              <button onclick="cambiarCantidad(${item.id}, -1)" class="w-8 h-8 flex items-center justify-center text-gray-300 hover:text-white font-bold">−</button>
+              <span class="w-8 text-center text-sm font-bold text-white">${item.cantidad}</span>
+              <button onclick="cambiarCantidad(${item.id}, 1)" class="w-8 h-8 flex items-center justify-center text-gray-300 hover:text-white font-bold">+</button>
+            </div>
+            <span class="text-sm font-black text-white">${formatearEuros(item.precio * item.cantidad)}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function abrirCarrito() {
+      const backdrop = document.getElementById('cart-backdrop');
+      const drawer = document.getElementById('cart-drawer');
+      backdrop.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        backdrop.classList.remove('opacity-0');
+        drawer.classList.remove('translate-x-full');
+      });
+    }
+
+    function cerrarCarrito() {
+      const backdrop = document.getElementById('cart-backdrop');
+      const drawer = document.getElementById('cart-drawer');
+      backdrop.classList.add('opacity-0');
+      drawer.classList.add('translate-x-full');
+      setTimeout(() => {
+        backdrop.classList.add('hidden');
+      }, 300);
+    }
+
+    function finalizarPedidoDemo() {
+      if (carrito.length === 0) return;
+      const total = carrito.reduce((acc, item) => acc + (item.precio * item.cantidad), 0);
+      carrito = [];
+      actualizarCarritoUI();
+      cerrarCarrito();
+      mostrarToast(`¡Pedido demo registrado! Total: ${formatearEuros(total)}. Gracias por apoyar a BlooDerTGC.`, 'gold');
+    }
+
+    function toggleMenuMovil() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    // Inicialización al cargar
+    document.addEventListener('DOMContentLoaded', () => {
+      renderFiltros();
+      renderProductos();
+      actualizarCarritoUI();
+    });
+  </script>
+</body>
+</html>
